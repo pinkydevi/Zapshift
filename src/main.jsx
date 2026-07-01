@@ -4,9 +4,12 @@ import './index.css'
 
 import { router } from './routes/router.jsx'
 import { RouterProvider } from "react-router/dom";
+import AuthProvider from './contexts/AuthProvider/AuthProvider.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode className="max-w-7xl mb-10">
-   <RouterProvider router={router} />,
+   <AuthProvider>
+    <RouterProvider router={router} />,
+   </AuthProvider>
   </StrictMode>,
 )

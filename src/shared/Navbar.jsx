@@ -1,13 +1,25 @@
-import { NavLink } from "react-router";
+import { Link, NavLink,  } from "react-router";
 import Logo from "../components/Logo";
+import useAuth from "../hooks/useAuth";
 
 
 const Navbar = () => {
+  const {user,logOut} = useAuth();
+ 
+
+  const handleLogOut =()=>{
+    logOut()
+    .then()
+    .catch(error=>{
+      console.log(error)
+    })
+
+  }
     const links = <>
      <li><NavLink>Services</NavLink></li>
      <li><NavLink to="/coverage">Coverage</NavLink></li>
 
-     <li><NavLink>About</NavLink></li>
+     <li><NavLink to ="/send-percel">Send Percel</NavLink></li>
      <li><NavLink>Pricing</NavLink></li>
      <li><NavLink>Blog</NavLink></li>
 
@@ -40,8 +52,14 @@ const Navbar = () => {
   </div>
   <div className="navbar-end">
     <div className="flex gap-2.5">
-        <NavLink to="/login"><button className="btn btn-primary">Sign in</button></NavLink>
-        <NavLink to="/register"><button className="btn btn-primary">Register</button></NavLink>
+      {
+        user?
+        <a onClick={handleLogOut} className="btn btn-primary">LogOut</a>
+        : <NavLink to="/login"><button className="btn btn-primary">Sign in</button></NavLink>
+      }
+      <Link to="/rider" className="btn btn-primary  mx-4" >Be a Rider</Link>
+        
+        {/* <NavLink to="/register"><button className="btn btn-primary">Register</button></NavLink> */}
 
     </div>
   </div>
